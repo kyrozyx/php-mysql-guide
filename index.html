@@ -20,7 +20,8 @@
         <a href="#section2">Section 2: Creating the Form</a>
         <a href="#section3">Section 3: Creating the Database Table</a>
         <a href="#section4">Section 4: Connecting Database &amp; Inserting Data</a>
-        <a href="#section5">Section 5: Searching &amp; Displaying Records</a><a href="#section5">Section 5: Searching &amp; Displaying Records</a>
+        <a href="#section5">Section 5: Searching &amp; Displaying Records</a>
+        <a href="#section6">Section 6: Deleting Records</a>
     </nav>
 
     <!-- SECTION 1 -->
@@ -335,7 +336,77 @@ while ($r = mysqli_fetch_array($q)) {
         <li>Try entering a roll number that isn't in the database to verify that it displays <strong>Not found</strong>.</li>
     </ol>
 </section>
-</section>
+
+<!-- SECTION 6 -->
+    <section id="section6">
+        <h2>Section 6: Deleting Records (<code>delete.php</code>)</h2>
+
+        <h3>Step 1: Create the Delete Form (<code>delete.php</code>)</h3>
+        <p>Create a new file named <code>delete.php</code> inside your <code>student_app</code> folder with a form to enter the <strong>Roll No</strong> you want to delete:</p>
+
+        <div class="code-box">
+            <span class="code-label">delete.php</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;Delete Student&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h2&gt;Delete Student Record&lt;/h2&gt;
+
+    &lt;form method="POST" action=""&gt;
+        &lt;label&gt;Roll No:&lt;/label&gt;
+        &lt;input type="number" name="rollno" required&gt;
+        &lt;button type="submit" name="delete"&gt;Delete&lt;/button&gt;
+    &lt;/form&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        </div>
+
+        <h3>Step 2: Connect to Database &amp; Run the <code>DELETE</code> Query</h3>
+        <p>Add the PHP code below right after the closing <code>&lt;/html&gt;</code> tag in <code>delete.php</code>:</p>
+
+        <div class="code-box">
+            <span class="code-label">delete.php (Add below &lt;/html&gt;)</span>
+            <button class="copy-btn" onclick="copyCode(this)">Copy</button>
+            <pre><code>&lt;?php
+if (isset($_POST['delete'])) {
+    extract($_POST);
+    $con = mysqli_connect("localhost", "root", "", "college_db");
+    $sql = "DELETE FROM students WHERE rollno='$rollno'";
+    $q = mysqli_query($con, $sql);
+    if ($q) {
+        ?&gt;
+        &lt;script&gt;
+            alert("Deleted");
+        &lt;/script&gt;
+        &lt;?php
+    } else {
+        ?&gt;
+        &lt;script&gt;
+            alert("Something went wrong");
+        &lt;/script&gt;
+        &lt;?php
+    }
+}
+?&gt;</code></pre>
+        </div>
+
+        <h3>How the Delete Logic Works</h3>
+        <ul>
+            <li><code>if (isset($_POST['delete']))</code> — Runs the delete code only when the <strong>Delete</strong> button is clicked.</li>
+            <li><code>DELETE FROM students WHERE rollno='$rollno'</code> — Removes the row matching the entered roll number. Always include the <code>WHERE</code> condition so only that specific student is deleted.</li>
+            <li><code>if ($q)</code> — Pops up the <code>"Deleted"</code> alert once the query executes, matching the same structure used in <code>index.php</code>.</li>
+        </ul>
+
+        <h3>Step 3: Test in Browser</h3>
+        <ol>
+            <li>Open your browser and go to <code>http://localhost/student_app/delete.php</code>.</li>
+            <li>Enter an existing <strong>Roll No</strong> and click <strong>Delete</strong>—confirm the <strong>Deleted</strong> alert, then check <code>search.php</code> or <strong>phpMyAdmin</strong> to verify the record is gone.</li>
+        </ol>
+    </section>
 
     <!-- SCRIPTS (DOWNLOAD + ONE-CLICK COPY) -->
     <script>
