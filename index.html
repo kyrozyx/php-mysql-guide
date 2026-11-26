@@ -357,7 +357,7 @@ while ($r = mysqli_fetch_array($q)) {
 
     &lt;form method="POST" action=""&gt;
         &lt;label&gt;Roll No:&lt;/label&gt;
-        &lt;input type="number" name="rollno" required&gt;
+        &lt;input type="number" name="roll" required&gt;
         &lt;button type="submit" name="delete"&gt;Delete&lt;/button&gt;
     &lt;/form&gt;
 
@@ -375,7 +375,7 @@ while ($r = mysqli_fetch_array($q)) {
 if (isset($_POST['delete'])) {
     extract($_POST);
     $con = mysqli_connect("localhost", "root", "", "college_db");
-    $sql = "DELETE FROM students WHERE rollno='$rollno'";
+    $sql = "DELETE FROM students WHERE rollno='$roll'";
     $q = mysqli_query($con, $sql);
     if ($q) {
         ?&gt;
@@ -394,10 +394,11 @@ if (isset($_POST['delete'])) {
 ?&gt;</code></pre>
         </div>
 
-        <h3>How the Delete Logic Works</h3>
+        <<h3>How the Delete Logic Works</h3>
         <ul>
             <li><code>if (isset($_POST['delete']))</code> — Runs the delete code only when the <strong>Delete</strong> button is clicked.</li>
-            <li><code>DELETE FROM students WHERE rollno='$rollno'</code> — Removes the row matching the entered roll number. Always include the <code>WHERE</code> condition so only that specific student is deleted.</li>
+            <li><code>name="roll"</code> &rarr; <code>$roll</code> — Because the input box uses <code>name="roll"</code>, <code>extract($_POST)</code> creates the PHP variable <code>$roll</code>.</li>
+            <li><code>DELETE FROM students WHERE rollno='$roll'</code> — Matches the database column <code>rollno</code> against the submitted <code>$roll</code> value and removes that row. Always include the <code>WHERE</code> condition so only that specific student is deleted.</li>
             <li><code>if ($q)</code> — Pops up the <code>"Deleted"</code> alert once the query executes, matching the same structure used in <code>index.php</code>.</li>
         </ul>
 
